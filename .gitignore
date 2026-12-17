@@ -1,0 +1,18 @@
+# 原始数据与缓存（不上传）
+data_ecom/
+data_ab/
+cache_ecom/
+cache_ab/
+*.csv.gz
+*.parquet
+*_outputs.zip
+# 凭证
+kaggle.json
+.kaggle/
+access_token
+.env
+# python / jupyter
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.DS_Store
