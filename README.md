@@ -4,6 +4,7 @@
 
 - Notebook：[`notebooks/ecom_tracking_attribution.ipynb`](notebooks/ecom_tracking_attribution.ipynb)（含运行结果，可直接阅读）
 - 结果表：[`results/tables/`](results/tables)　图：[`results/figures/`](results/figures)
+- 数据质量检查脚本：[`sql/data_quality_checks.sql`](sql/data_quality_checks.sql)（7 项检查，可复用于其他行为日志）
 
 ## 数据
 
@@ -28,6 +29,16 @@ Kaggle “eCommerce Events History in Cosmetics Shop”（REES46 / mkechinov）�
 | 比例断点 | 日度加购 / 浏览比在 2019-10-09 前后由均值 0.78 降至 0.57（见下图）。前 8 天比例偏高且波动大，可能是埋点口径调整，也可能与观测起点有关，需向开发、产品核实当日变更记录 |
 
 ![加购/浏览比例断点](results/figures/fig7_cart_view_break.png)
+
+以上检查整理成了可复用的 SQL 脚本 [`sql/data_quality_checks.sql`](sql/data_quality_checks.sql)，覆盖数据质量的五个维度：
+
+| 维度 | 检查内容 | 本数据中的发现 |
+| --- | --- | --- |
+| 完整性 | 会话、品牌、品类等字段空值率 | 品类编码空值约 98%，品类分析改用品牌 |
+| 有效性 | 价格 ≤ 0 及极端高价 | 104,288 条价格 ≤ 0，已剔除 |
+| 唯一性 | 按月、按事件的完全重复率 | `remove_from_cart` 重复率 24–26%，其他事件低于 3% |
+| 一致性 | 购买前无浏览、移出前无加购 | 与观测起点截断一致，不影响订单口径 |
+| 稳定性 | 日事件量相对前 7 日均值波动超过 ±30%；比例断点定位 | 加购 / 浏览比在 2019-10-09 前后阶梯式下降 |
 
 ### 2. 订单归因
 
@@ -93,6 +104,7 @@ GMV = UV × 购买转化率 × 人均订单数 × 客单价，并用对数拆解
 
 ```
 ├── notebooks/ecom_tracking_attribution.ipynb   # 全部分析，含运行结果
+├── sql/data_quality_checks.sql                # 可复用的数据质量检查（DuckDB）
 ├── results/
 │   ├── tables/    # 22 张结果表（CSV）
 │   └── figures/   # 8 张图
