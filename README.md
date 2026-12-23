@@ -74,20 +74,19 @@ GMV = UV × 购买转化率 × 人均订单数 × 客单价，并用对数拆解
 
 ## 看板
 
-用 Tableau 基于 `results/tables/` 中的结果表制作，分为四页：
+用 Tableau 基于 `results/tables/` 中的结果表制作：一个总览仪表板，由三张分析图组成。
 
-| 看板 | 内容 |
+| 页面 | 内容 |
 | --- | --- |
-| 经营总览 | GMV、UV、转化率、客单价的日度趋势与环比 |
-| 用户行为 | 转化漏斗、cohort 留存 |
-| 用户价值 | RFM 分层、高价值流失风险用户 |
-| 数据质量与异动 | 重复率、事件顺序异常、口径断点、GMV 异动拆解 |
+| 经营趋势 | 每日 GMV 与购买转化率，标注 11 月大促和年末假期 |
+| 转化漏斗 | 按月的浏览 → 加购 → 购买会话转化 |
+| 用户价值分层 | RFM 各分层的购买者占比与 GMV 占比（高价值流失风险用户：14% 的购买者，23% 的 GMV） |
 
-<!-- 把看板截图放进 docs/ 文件夹后，删掉这一行和最后一行的注释符号，图片就会显示
-![经营总览](docs/dashboard_overview.png)
-![用户行为](docs/dashboard_behavior.png)
-![用户价值](docs/dashboard_value.png)
-![数据质量与异动](docs/dashboard_quality.png)
+<!-- 把截图放进 docs/ 文件夹后，删掉这一行和最后一行，图片就会显示
+![总览仪表板](docs/dashboard_overview.png)
+![经营趋势](docs/dashboard_trend.png)
+![转化漏斗](docs/dashboard_funnel.png)
+![用户价值分层](docs/dashboard_rfm.png)
 -->
 
 ## 目录结构
